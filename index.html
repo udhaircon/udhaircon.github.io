@@ -117,7 +117,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px;text-wrap:bal
 .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .gal figure{margin:0}
 .gal button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--soft);position:relative}
-.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .3s}
+.gal img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .3s}
 .gal button:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(5,12,26,.75));text-align:left}
 @media(max-width:1000px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -245,7 +245,7 @@ const pics=[
  ['stand-storage','업소용 스탠드 · 창고']
 ];
 const gal=document.getElementById('gal');
-gal.innerHTML=pics.map(([f,c],i)=>`<figure><button type="button" data-i="${i}" aria-label="${c} 크게 보기"><img src="img/${f}.jpg" alt="${c}" width="720" height="960" loading="lazy"><figcaption>${c}</figcaption></button></figure>`).join('');
+gal.innerHTML=pics.map(([f,c],i)=>`<figure><button type="button" data-i="${i}" aria-label="${c} 크게 보기"><img src="img/sq/${f}.jpg" alt="${c}" width="600" height="600" loading="lazy"><figcaption>${c}</figcaption></button></figure>`).join('');
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
 let cur=0;
 const show=i=>{cur=(i+pics.length)%pics.length;li.src='img/'+pics[cur][0]+'.jpg';li.alt=pics[cur][1];lc.textContent=pics[cur][1]+'  ('+(cur+1)+' / '+pics.length+')'};
@@ -254,6 +254,10 @@ const close=()=>lb.classList.remove('on');
 document.getElementById('lbx').onclick=close;
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+window.scrollTo(0,0);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
 }
 </script>
 </body>
