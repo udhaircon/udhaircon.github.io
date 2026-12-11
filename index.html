@@ -114,16 +114,15 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px;text-wrap:bal
 </section>
 
 <style>
-.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.arrows{display:flex;gap:8px;margin-bottom:36px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-.arrows button:hover{border-color:var(--navy2)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.gal figure{flex:0 0 clamp(220px,24%,280px);margin:0;scroll-snap-align:start}
-.gal button{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--soft)}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s}
-.gal button:hover img{transform:scale(1.03)}
-.gal figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gal figure{margin:0}
+.gal button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--soft);position:relative}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(5,12,26,.75));text-align:left}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gal button{border-radius:8px}.gal figcaption{font-size:12px;padding:14px 6px 5px}}
+@media(max-width:420px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lb{position:fixed;inset:0;background:rgba(5,12,26,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .lb.on{display:flex}
 .lb img{max-height:86vh;max-width:min(92vw,700px);border-radius:12px}
@@ -132,11 +131,8 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px;text-wrap:bal
 </style>
 <section class="band" id="gallery" style="background:var(--soft)">
   <div class="wrap">
-    <div class="gal-head">
-      <div><h2>시공 사진</h2><p class="lead">UDH 구미에어컨이 직접 설치한 현장입니다.</p></div>
-      <div class="arrows"><button type="button" id="prev" aria-label="이전 사진">←</button><button type="button" id="next" aria-label="다음 사진">→</button></div>
-    </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="시공 사진 목록"></div>
+    <h2>시공 사진</h2><p class="lead">UDH 구미에어컨이 직접 설치한 현장입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+    <div class="gal" id="gal" aria-label="시공 사진 목록"></div>
   </div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="x" type="button" id="lbx" aria-label="닫기">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
@@ -249,11 +245,7 @@ const pics=[
  ['stand-storage','업소용 스탠드 · 창고']
 ];
 const gal=document.getElementById('gal');
-gal.innerHTML=pics.map(([f,c],i)=>`<figure><button type="button" data-i="${i}" aria-label="${c} 크게 보기"><img src="img/${f}.jpg" alt="${c}" width="720" height="960" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('');
-const step=d=>{const w=gal.querySelector('figure').offsetWidth+14;gal.scrollBy({left:d*w*2,behavior:'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+gal.innerHTML=pics.map(([f,c],i)=>`<figure><button type="button" data-i="${i}" aria-label="${c} 크게 보기"><img src="img/${f}.jpg" alt="${c}" width="720" height="960" loading="lazy"><figcaption>${c}</figcaption></button></figure>`).join('');
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
 let cur=0;
 const show=i=>{cur=(i+pics.length)%pics.length;li.src='img/'+pics[cur][0]+'.jpg';li.alt=pics[cur][1];lc.textContent=pics[cur][1]+'  ('+(cur+1)+' / '+pics.length+')'};
