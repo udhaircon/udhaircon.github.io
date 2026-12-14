@@ -8,10 +8,10 @@
 <meta name="description" content="구미 에어컨 설치·이전설치·철거·수리, 신품·중고 에어컨 판매, 시스템 에어컨·냉난방기 설치. 구미 전 지역 직접 방문 시공 UDH 구미에어컨 010-4480-1531">
 <meta property="og:title" content="UDH 구미에어컨 설치 전문점">
 <meta property="og:description" content="구미 에어컨 설치·이전·철거·수리, 신품·중고 에어컨, 시스템·냉난방기 상담 010-4480-1531">
-<meta property="og:image" content="img/slide/office.jpg">
+<meta property="og:image" content="img/office.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HVACBusiness","name":"UDH 구미에어컨 (유디에이치 구미에어컨)","telephone":"+82-10-4480-1531","address":{"@type":"PostalAddress","streetAddress":"임은3길 6-10 1층","addressLocality":"구미시","addressRegion":"경상북도","addressCountry":"KR"},"areaServed":"경상북도 구미시","image":"img/slide/office.jpg"}
+{"@context":"https://schema.org","@type":"HVACBusiness","name":"UDH 구미에어컨 (유디에이치 구미에어컨)","telephone":"+82-10-4480-1531","address":{"@type":"PostalAddress","streetAddress":"임은3길 6-10 1층","addressLocality":"구미시","addressRegion":"경상북도","addressCountry":"KR"},"areaServed":"경상북도 구미시","image":"img/office.jpg"}
 </script>
 <style>
 /* VOICE: 동네 에어컨 기사의 업체 홈페이지 — 짧고 분명하게, 전화가 먼저
@@ -61,6 +61,7 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .hero{position:relative;height:clamp(380px,46vw,560px);overflow:hidden;background:var(--navy)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
 .slide.on{opacity:1}
+.slide{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--navy)}
 .slide img{width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,48,.15),rgba(6,20,48,0) 45%);pointer-events:none}
 .box{position:absolute;z-index:3;right:max(5vw,18px);bottom:clamp(20px,4vw,48px);background:rgba(10,71,165,.95);color:#fff;padding:clamp(20px,2.6vw,30px) clamp(22px,3vw,36px);max-width:520px;width:calc(100% - 36px)}
@@ -78,11 +79,7 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 </style>
 <section class="hero" id="home" aria-roledescription="carousel" aria-label="시공 현장 사진">
   <div class="stage">
-    <div class="slide on"><img src="img/slide/wall.jpg" alt="가정집 방에 설치한 벽걸이 에어컨"></div>
-    <div class="slide"><img src="img/slide/office.jpg" alt="UDH 구미에어컨 임은동 매장 입구"></div>
-    <div class="slide"><img src="img/slide/ceiling.jpg" alt="매장 천장에 설치한 천장형 시스템 에어컨"></div>
-    <div class="slide"><img src="img/slide/stand.jpg" alt="아파트 창가에 설치한 스탠드 에어컨"></div>
-    <div class="slide"><img src="img/slide/outdoor.jpg" alt="옥상에 설치한 대형 실외기"></div>
+    <div id="slides"></div>
     <button class="arw prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4 7 12l8 8"/></svg></button>
     <button class="arw next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button>
     <div class="dots" id="dots"></div>
@@ -250,6 +247,14 @@ const svc=[
 ];
 document.getElementById('svc').innerHTML=svc.map(([k,t,d])=>`<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
+const pool=[
+ ['outdoor-system','시스템 에어컨 실외기'],['ceiling-cassette','천장형 시스템 에어컨'],['stand-tower','스탠드 에어컨'],['wall-home','벽걸이 에어컨'],
+ ['stand-kitchen','업소용 스탠드 냉난방기'],['outdoor-balcony-stack','실외기 2대 앵글 설치'],['stand-round-apt','아파트 스탠드 에어컨'],['outdoor-commercial','상업용 실외기'],
+ ['stand-office','업소용 스탠드 에어컨'],['outdoor-balcony','베란다 실외기'],['stand-twin','2in1 스탠드 에어컨'],['stand-round','거실 스탠드 에어컨'],
+ ['stand-living','슬림 스탠드 에어컨'],['stand-storage','업소용 스탠드']];
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const pairs=[];for(let i=0;i+1<pool.length;i+=2)pairs.push([pool[i],pool[i+1]]);
+document.getElementById('slides').innerHTML=pairs.map((pr,k)=>`<div class="slide${k?'':' on'}">${pr.map(([f,c])=>`<img src="img/${f}.jpg" alt="${c} 시공 사진"${k>1?' loading="lazy"':''}>`).join('')}</div>`).join('');
 const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
 dots.innerHTML=slides.map((_,i)=>`<button type="button" aria-label="${i+1}번 사진"></button>`).join('');
 const db=[...dots.children];let si=0,timer;
