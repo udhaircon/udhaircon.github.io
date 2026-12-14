@@ -62,7 +62,11 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
 .slide.on{opacity:1}
 .slide{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--navy)}
-.slide img{width:100%;height:100%;object-fit:cover}
+.cell{position:relative;overflow:hidden}
+.cell img{position:absolute;inset:0;width:100%;height:100%}
+.cell .bg{object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.cell .fg{object-fit:contain}
+@media(min-width:641px){.cell+.cell .fg{object-position:22% 50%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,48,.15),rgba(6,20,48,0) 45%);pointer-events:none}
 .box{position:absolute;z-index:3;right:max(5vw,18px);bottom:clamp(20px,4vw,48px);background:rgba(10,71,165,.95);color:#fff;padding:clamp(20px,2.6vw,30px) clamp(22px,3vw,36px);max-width:520px;width:calc(100% - 36px)}
 .box b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.1}
@@ -251,10 +255,10 @@ const pool=[
  ['outdoor-system','시스템 에어컨 실외기'],['ceiling-cassette','천장형 시스템 에어컨'],['stand-tower','스탠드 에어컨'],['wall-home','벽걸이 에어컨'],
  ['stand-kitchen','업소용 스탠드 냉난방기'],['outdoor-balcony-stack','실외기 2대 앵글 설치'],['stand-round-apt','아파트 스탠드 에어컨'],['outdoor-commercial','상업용 실외기'],
  ['stand-office','업소용 스탠드 에어컨'],['outdoor-balcony','베란다 실외기'],['stand-twin','2in1 스탠드 에어컨'],['stand-round','거실 스탠드 에어컨'],
- ['stand-living','슬림 스탠드 에어컨'],['stand-storage','업소용 스탠드']];
+ ['stand-storage','업소용 스탠드']];
 for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
 const pairs=[];for(let i=0;i+1<pool.length;i+=2)pairs.push([pool[i],pool[i+1]]);
-document.getElementById('slides').innerHTML=pairs.map((pr,k)=>`<div class="slide${k?'':' on'}">${pr.map(([f,c])=>`<img src="img/${f}.jpg" alt="${c} 시공 사진"${k>1?' loading="lazy"':''}>`).join('')}</div>`).join('');
+document.getElementById('slides').innerHTML=pairs.map((pr,k)=>`<div class="slide${k?'':' on'}">${pr.map(([f,c])=>`<div class="cell"><img class="bg" src="img/${f}.jpg" alt=""${k>1?' loading="lazy"':''}><img class="fg" src="img/${f}.jpg" alt="${c} 시공 사진"${k>1?' loading="lazy"':''}></div>`).join('')}</div>`).join('');
 const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
 dots.innerHTML=slides.map((_,i)=>`<button type="button" aria-label="${i+1}번 사진"></button>`).join('');
 const db=[...dots.children];let si=0,timer;
