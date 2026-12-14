@@ -99,7 +99,7 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 </section>
 
 <style>
-.tiles{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tiles{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
 .tile{position:relative;min-height:290px;padding:30px 28px;color:#fff;overflow:hidden;display:flex;flex-direction:column}
 .tile h3{font-size:28px;font-weight:600;margin:0 0 10px;letter-spacing:-.02em}
 .tile p{margin:0;font-size:15px;opacity:.9}
@@ -110,23 +110,18 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .t2{background:var(--blue)}.t3{background:var(--dark)}
 .tile ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:5px}
 .tile ul li::before{content:"·";margin-right:6px}
-.tile .cta{display:grid;gap:8px;margin-top:auto;padding-top:16px}
+.tile .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:18px}
+@media(max-width:420px){.tile .cta{grid-template-columns:1fr}}
 .tile .btn{min-height:46px;font-size:16px}
-@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.t1{grid-column:1/-1}}
-@media(max-width:560px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+@media(max-width:760px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
 </style>
 <section class="band" id="about">
   <div class="wrap tiles">
     <div class="tile t1">
       <img src="img/office.jpg" alt="" loading="lazy">
       <h3>UDH 구미에어컨 소개</h3>
-      <p>구미 임은동 매장에서 직접 출발하는 에어컨 설치 전문점입니다.<br>설치부터 이전, 철거, 수리까지 한 기사가 책임지고 맡습니다.</p>
+      <p>구미 임은동 매장에서 직접 출발하는 에어컨 설치 전문점입니다.<br>설치부터 이전, 철거, 수리, 판매까지 한 곳에서 상담하세요.</p>
       <a href="#service">주요업무 보기</a>
-    </div>
-    <div class="tile t2">
-      <h3>주요업무</h3>
-      <p>가정·상가·사무실·식당 모두 방문합니다.</p>
-      <ul><li>에어컨 신규 설치</li><li>이전설치 · 철거</li><li>에어컨 수리</li><li>신품 · 중고 에어컨 판매</li><li>시스템 에어컨 · 냉난방기</li></ul>
     </div>
     <div class="tile t3" id="contact">
       <h3>상담문의</h3>
@@ -144,7 +139,7 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 .info3>div{padding:4px clamp(18px,3vw,36px)}
 .info3>div+div{border-left:1px solid var(--line)}
 .info3 h3{font-size:24px;font-weight:600;margin:0 0 12px}
-.big{font-size:clamp(28px,3vw,34px);font-weight:800;color:var(--blue);text-decoration:none;display:block;line-height:1.2;margin-bottom:10px}
+.big{font-size:clamp(24px,2.6vw,34px);font-weight:800;color:var(--blue);text-decoration:none;display:block;line-height:1.2;margin-bottom:10px;white-space:nowrap}
 :root[data-theme=dark] .big{color:#7fb4ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#7fb4ff}}
 .info3 p,.info3 ol{color:var(--mute);font-size:15px;margin:0}
@@ -153,14 +148,14 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 8px;letter-spaci
 </style>
 <section class="band info3 wrap" style="padding-top:0">
   <div>
-    <h3>고객센터</h3>
+    <h3>상담 문의 전화</h3>
     <a class="big" href="tel:01044801531">010-4480-1531</a>
-    <p>전화 상담과 문자 상담 모두 가능합니다.<br>작업 중이라 못 받으면 확인 후 바로 연락드립니다.</p>
+    <p>전화 상담과 문자 상담 모두 가능합니다.<br>설치할 곳 사진을 문자로 보내 주셔도 됩니다.</p>
   </div>
   <div>
     <h3>서비스 가능 지역</h3>
-    <span class="big">구미 전 지역</span>
-    <p>도량동·임은동을 중심으로<br>구미시 어디든 직접 방문합니다.</p>
+    <span class="big">구미 전지역</span>
+    <p>구미 외곽 지역인 김천, 왜관, 칠곡도<br>상담을 통해 설치가 가능합니다.</p>
   </div>
   <div>
     <h3>진행 순서</h3>
